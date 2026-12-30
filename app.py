@@ -1566,7 +1566,7 @@ else:
                 pdf.set_font("Arial", size=7)
                 
                 margen_x, margen_y = 10, 10
-                ancho_celda, alto_celda = 38, 34 
+                ancho_celda, alto_celda = 38, 38 
                 col, fila = 0, 0
                 tipos_foto_2 = []
 
@@ -1612,19 +1612,24 @@ else:
                         except Exception:
                             pass
 
-                    # Solo Nombre (limpio de emojis)
+                    # Nombre y clave de BrickLink (limpios de emojis)
                     nombre = prod.get("nombre", "")[:30]
                     nombre_limpio = nombre.encode('latin-1', 'ignore').decode('latin-1')
-                    
-                    pdf.set_xy(x, y + 28)
+                    clave_limpia = prod.get("clave", "").encode('latin-1', 'ignore').decode('latin-1')
+
+                    pdf.set_xy(x, y + 27)
                     pdf.set_font("Arial", 'B', 7)
                     pdf.cell(ancho_celda, 4, nombre_limpio, align='C')
+                    if clave_limpia:
+                        pdf.set_xy(x, y + 31.5)
+                        pdf.set_font("Arial", '', 7)
+                        pdf.cell(ancho_celda, 4, clave_limpia, align='C')
 
                     col += 1
                     if col == 5:
                         col = 0
                         fila += 1
-                        if fila == 8 and i < len(productos) - 1:
+                        if fila == 7 and i < len(productos) - 1:
                             fila = 0
                             pdf.add_page()
                             
